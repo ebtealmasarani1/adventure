@@ -1,9 +1,15 @@
-def create_player(name):
+def new_player(name):
     return {
         "name": name,
-        "gold": 20,
-        "strength": 5,
-        "experience": 0,
-        "weapons": [],
-        "artifacts": [],
+        "gold": 10,
+        "health": 100,
+        "weapon": 10,
+        "has_sword": False,
+        "experience": 0
     }
+
+def status_text(player):
+    return f"Hälsa: {player['health']} | Guld: {player['gold']} | Erfarenhet: {player['experience']}"
+
+def score(player):
+    return player["gold"] + player["health"] + player["experience"]
