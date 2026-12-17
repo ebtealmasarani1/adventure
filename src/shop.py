@@ -1,7 +1,6 @@
 def buy_item(gold, price):
     if gold >= price:
         return gold - price, True
-    
     return gold, False
 
 def buy_sword(player):
@@ -11,7 +10,7 @@ def buy_sword(player):
     player ["gold"], success = buy_item(player["gold"], 10)
 
     if success:
-        player["has-sword"] = True
+        player["has_sword"] = True
         player["weapon"] += 10
         return "Du köpte ett svärd."
 
