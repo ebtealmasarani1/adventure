@@ -5,7 +5,8 @@ def new_player(name):
         "health": 100,
         "weapon": 10,
         "has_sword": False,
-        "experience": 0
+        "experience": 0,
+        "passed_bridge": False
     }
 
 def status_text(player):
