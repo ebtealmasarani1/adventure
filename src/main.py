@@ -1,24 +1,18 @@
 import flet as ft
 
+from character import new_player, status_text, score
+from shop import SWORD_PRICE, POTION_PRICE, BRIBE_PRICE
+from shop import buy_item, buy_potion, buy_sword
+from combat import combat
+import story
+
 
 def main(page: ft.Page):
+    page.title = "Äventyret"
 
-    page.title = "The Adventure"
-    page.bgcolor = ft.Colors.AMBER
-
-    page.add(
-        ft.Container(
-            border=ft.border.all(2, ft.Colors.RED)
-            ft.Row(
-                controls=[
-                    ft.Text("This is the story", color=ft.Colors.WHITE),
-                    ft.Text("And this is another story"),
-                ],
-                spacing=50,
-            )
-        )
-    )
+    player = {}
+    name = ft.TextField(label="Ditt namn", bgcolor="white", color="black")
 
 
-if __name__ == "__main__":
-    ft.run(main)
+    if __name__ == "__main__":
+        ft.run(main)
