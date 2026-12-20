@@ -1,3 +1,5 @@
+DRAGON_STRENGTH = 20
+
 def combat(player):
     if player["weapon"] >= 20:
         player["health"] = max(0, player["health"] - 20)
