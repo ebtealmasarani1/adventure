@@ -1,55 +1,44 @@
-from character import create_player
-from story import village_intro, shop_intro, clear_screen
-from shop import buy_weapon
+import flet as ft
 
-import time
+def show_scene(page, image, title, text, buttons, status=""):
+    page.controls.clear()
+    page.padding = 0
 
-name = input("Vad heter din hjälte? ")
-player = create_player(name)
-current_scene = "village" #behåll denna strukur med "scener", så är det lättare att byta i Flet
 
-while current_scene != "quit":
-    if current_scene == "village":
-        print("\n" + village_intro(player["name"]))
-        print("1. Gå till affären")
-        print("2. Gå mot bron")
-        print("0. Avsluta")
-        choice = input("Ditt val: ")
+    title_text = ft.Text(title, size=40, color="white")
+    story_text = ft.Text(text, size=20, color="white", text_align=ft.TextAlign.CENTER)
+    button_row= ft.Row(buttons, wrap=True, alignment=ft.MainAxisAlignment.CENTER)
 
-        if choice == "1":
-            current_scene = "shop"
-        elif choice == "2":
-            current_scene = "bridge"
-        elif choice == "0":
-            current_scene = "quit"
-        else:
-            print("Välj ett av alternativen.")
 
-    elif current_scene == "shop":
-        print("\n" + shop_intro())
-        print(f"Du har {player['gold']} guld och {player['experience']} erfarenhet.")
-        print("1. Köp träsvärd (5 guld, 0 erfarenhet)")
-        print("2. Köp järnsvärd (15 guld, 10 erfarenhet)")
-        print("0. Tillbaka till byn")
-        choice = input("Ditt val: ")
+    box = ft.Container(
+        content=ft.Column(
+            [title_text, story_text, button_row],
+            tight=True, # tvingar en Row/Column att krympa ihop 
+            horizontal_alignment=ft.CrossAxisAlignment.CENTER,
+        ),
+        width= 600,
+        bgcolor="#80000000",
+        padding=30,
+        border_radius=20,
+    )
 
-        if choice == "1":
-            print(buy_weapon(player, "Träsvärd"))
-        elif choice == "2":
-            print(buy_weapon(player, "Järnsvärd"))
-        elif choice == "0":
-            current_scene = "village"
-        else:
-            print("Välj ett av alternativen.")
+    background = ft.Container(
+        left=0, top=0, right=0, bottom=0,  # Fäster lådan 0 pixlar från alla fyra kanter
+        image=ft.DecorationImage(src=image, fit=ft.BoxFit.COVER),
+        content=box, # ovanpå bakgrundsbilden
+        alignment=ft.Alignment.CENTER,
+    )
 
-    elif current_scene == "bridge":
-        print("\nDu kommer fram till bron. Vad händer här?")
-        print("Den här scenen ska du själv utveckla.")
-        print(f"En magisk spell hindrar {player["name"]} från att nå bron .", end="", flush=True)
-        for i in range(5):
-            time.sleep(1)
-            print(" .", end="", flush=True)
-        clear_screen()
-        current_scene = "village"
+    status_box = ft.Container(
+        content=ft.Text(status, size=18, color="white"),
+        bgcolor= "black",
+        padding=15,
+        border_radius=10,
+        top=20,
+        left=20,
+        visible=status != "",  # syns inte på startsidan
+    )
 
-print("Äventyret är slut.")
+    # Stack lägger statusrutan ovanpå bakgrunden
+    page.add(ft.Stack([background, status_box], expand=True))
+    page.update()
