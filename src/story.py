@@ -1,6 +1,6 @@
 START = "En drake har tagit över bron. Byn behöver din hjälp." "\n Vad heter du?"
 
-SHOP = "Nu är du i affären och det finns ett svärd som kostar 10 guld." "\n Vill du köpa det?"
+SHOP = "Nu är du i affären och det finns ett svärd." "\n Vill du köpa det?"
 
 BRIDGE = "Du kom fram till bron men en drake blockerar vägen." "\n Vill du slåss eller muta den?"
 

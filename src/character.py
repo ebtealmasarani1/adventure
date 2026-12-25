@@ -10,7 +10,7 @@ def new_player(name):
     }
 
 def status_text(player):
-    return f"Hälsa: {player['health']} | Guld: {player['gold']} | Erfarenhet: {player['experience']}"
+    return f"❤️ Hälsa: {player['health']} | 💰 Guld: {player['gold']} | ⚔️ Erfarenhet: {player['experience']}"
 
 def score(player):
     return player["gold"] + player["health"] + player["experience"]
