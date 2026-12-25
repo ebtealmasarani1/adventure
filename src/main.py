@@ -85,7 +85,7 @@ def main(page: ft.Page):
         player["gold"], success = buy_item(player["gold"], BRIBE_PRICE)
 
         if success:
-            forest("Draken tog emot guldet och lyckades ta dig förbi.")
+            forest("Draken tog emot guldet och du lyckades ta dig förbi.")
         else:
             bridge(message= "Du har för lite guld")
 
