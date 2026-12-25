@@ -5,6 +5,7 @@ from shop import SWORD_PRICE, POTION_PRICE, BRIBE_PRICE
 from shop import buy_item, buy_potion, buy_sword
 from combat import combat
 import story
+from show import show_scene
 
 
 def main(page: ft.Page):
@@ -12,6 +13,61 @@ def main(page: ft.Page):
 
     player = {}
     name = ft.TextField(label="Ditt namn", bgcolor="white", color="black")
+
+    def show(image, title, text, buttons):
+        status=""
+        if player:
+            status= status_text(player)
+
+        show_scene(page, image, title, text, buttons, status)
+
+
+
+    def show_start(message):
+        show("start.jpg", "🏰 Äventyret", message, 
+            [name, 
+            ft.Button("Starta", on_click=start_game)]
+            )
+
+    def start_game(e):
+        if name.value.strip()== "":
+            show_start(story.START + "\n\n Du måste skriva ditt namn först.")
+            return
+        player.update(new_player(name.value.strip()))
+        village()
+
+
+
+    def village(e=None):
+        show("village.jpg", "🏘️ Byn", story.village_text(player["name"]), 
+            [
+                ft.Button("Affären", on_click=shop),
+                ft.Button("Bron", on_click=bridge)
+            ])
+
+
+
+    def shop(e=None, message=story.SHOP):
+        show("shop.jpg", "🛒 Affären", message, 
+            [
+                ft.Button(f"Köp svärd för ({SWORD_PRICE} guld)", on_click=sword),
+                ft.Button("Tillbaka till byn", on_click=village)
+            ])
+
+    def sword(e):
+        shop(message=buy_sword(player))
+
+
+
+    def bridge(e=None, message= story.BRIDGE):
+        show("bridge.jpg", "🌉 Bron", message, 
+            [
+                ft.Button("Slåss", on_click= ),
+                ft.Button(f"Muta med ({BRIBE_PRICE} guld)", on_click= ),
+                ft.Button("Tillbaka till byn", on_click= village)
+            ])
+
+
 
 
     if __name__ == "__main__":
