@@ -25,7 +25,7 @@ def main(page: ft.Page):
 
 
     def show_start(message):
-        show("start.jpg", "🏰 Äventyret", message, 
+        show("start.jpg", "Äventyret", message, 
             [name, 
             ft.Button("Starta", on_click=start_game)]
             )
@@ -41,7 +41,7 @@ def main(page: ft.Page):
 
 
     def village(e=None):
-        show("village.jpg", "🏘️ Byn", story.village_text(player["name"]), 
+        show("village.jpg", "Byn", story.village_text(player["name"]), 
             [
                 ft.Button("Affären", on_click=shop),
                 ft.Button("Bron", on_click=bridge)
@@ -51,7 +51,7 @@ def main(page: ft.Page):
 
 
     def shop(e=None, message=story.SHOP):
-        show("shop.jpg", "🛒 Affären", message, 
+        show("shop.jpg", "Affären", message, 
             [
                 ft.Button(f"Köp svärd för ({SWORD_PRICE} guld)", on_click=sword),
                 ft.Button("Tillbaka till byn", on_click=village)
@@ -64,7 +64,7 @@ def main(page: ft.Page):
 
 
     def bridge(e=None, message= story.BRIDGE):
-        show("bridge.jpg", "🌉 Bron", message, 
+        show("bridge.jpg", "Bron", message, 
             [
                 ft.Button("Slåss", on_click= fight),
                 ft.Button(f"Muta med ({BRIBE_PRICE} guld)", on_click= bribe),
@@ -79,7 +79,7 @@ def main(page: ft.Page):
         elif won:
             forest("Du vann över draken och har räddat kungariket.")
         else:
-            bridge(message="Du förlorade hälsa. Du behöver köpa ett svärd")
+            bridge(message="Du är för svag utan ett svärd. \n Köp ett svärd för att försvara dig.")
 
     def bribe(e):
         player["gold"], success = buy_item(player["gold"], BRIBE_PRICE)
@@ -93,7 +93,7 @@ def main(page: ft.Page):
 
 
     def forest(message):
-        show("forest.jpg", "🌳 Skogen", message + "\n\n" + story.FOREST,
+        show("forest.jpg", "Skogen", message + "\n\n" + story.FOREST,
             [
                ft.Button("Hjälp vandraren", on_click= help_person),
                ft.Button("Gå vidare utan att hjälpa", on_click= merchant) 
@@ -107,6 +107,15 @@ def main(page: ft.Page):
 
 
     def merchant(e=None, message= story.MERCHANT):
+        show("merchant.jpg", "Handelsmannen", message, 
+            [
+                ft.Button(f"Köp hälsodryck ({POTION_PRICE} guld)", on_click= potion),
+                ft.Button("Tillbaka till byn", on_click= village),
+                ft.Button("Avsluta", on_click= ending)
+            ])
+
+    def potion(e):
+        merchant(message=buy_potion(player))
 
 
 
@@ -115,9 +124,21 @@ def main(page: ft.Page):
         text = message + "\n" + story.get_ending(player)
         text += "\n Poäng: " + str(score(player))
 
-        show("end.jpg", "Äventyret är över för den här gången.", text,
+        show("end.jpg", "Äventyrets slut.", text,
             [
                 ft.Button("Spela igen", on_click= restart)
             ])
 
     def restart(e):
+        player.clear()
+        name.value = ""
+        show_start(story.START)
+
+    name.on_submit = start_game
+    show_start(story.START)
+
+
+
+
+if  __name__ == "__main__":
+    ft.run(main)

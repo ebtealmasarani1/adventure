@@ -6,7 +6,7 @@ BRIDGE = "Du kom fram till bron men en drake blockerar vägen." "\n Vill du slå
 
 FOREST = "Lite längre in i skogen finns en skadad vandrare." "\n Vill du hjälpa honom?"
 
-MERCHANT = "En handelsman säljer hälsodrycker för 20 guld."
+MERCHANT = "En handelsman säljer hälsodrycker." "\n Vill du köpa?"
 
 def village_text(name):
     return f"Välkommen {name}, vart vill du gå"
