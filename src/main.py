@@ -95,8 +95,18 @@ def main(page: ft.Page):
     def forest(message):
         show("forest.jpg", "🌳 Skogen", message + "\n\n" + story.FOREST,
             [
-                
+               ft.Button("Hjälp vandraren", on_click= help_person),
+               ft.Button("Gå vidare utan att hjälpa", on_click= merchant) 
             ])
+
+    def help_person(e):
+        message = story.help_wanderer(player)
+        merchant(message= message+ "\n\n" + story.MERCHANT)
+        
+
+
+
+    def merchant(e=None, message= story.MERCHANT):
 
 
 
