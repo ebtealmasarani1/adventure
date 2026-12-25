@@ -23,6 +23,7 @@ def main(page: ft.Page):
 
 
 
+
     def show_start(message):
         show("start.jpg", "🏰 Äventyret", message, 
             [name, 
@@ -38,12 +39,14 @@ def main(page: ft.Page):
 
 
 
+
     def village(e=None):
         show("village.jpg", "🏘️ Byn", story.village_text(player["name"]), 
             [
                 ft.Button("Affären", on_click=shop),
                 ft.Button("Bron", on_click=bridge)
             ])
+
 
 
 
@@ -59,16 +62,52 @@ def main(page: ft.Page):
 
 
 
+
     def bridge(e=None, message= story.BRIDGE):
         show("bridge.jpg", "🌉 Bron", message, 
             [
-                ft.Button("Slåss", on_click= ),
-                ft.Button(f"Muta med ({BRIBE_PRICE} guld)", on_click= ),
+                ft.Button("Slåss", on_click= fight),
+                ft.Button(f"Muta med ({BRIBE_PRICE} guld)", on_click= bribe),
                 ft.Button("Tillbaka till byn", on_click= village)
+            ])
+
+    def fight(e):
+        won= combat(player)
+
+        if player["health"] <= 0:
+            ending(message="Du förlorade kampen mot draken.")
+        elif won:
+            forest("Du vann över draken och har räddat kungariket.")
+        else:
+            bridge(message="Du förlorade hälsa. Du behöver köpa ett svärd")
+
+    def bribe(e):
+        player["gold"], success = buy_item(player["gold"], BRIBE_PRICE)
+
+        if success:
+            forest("Draken tog emot guldet och lyckades ta dig förbi.")
+        else:
+            bridge(message= "Du har för lite guld")
+
+
+
+
+    def forest(message):
+        show("forest.jpg", "🌳 Skogen", message + "\n\n" + story.FOREST,
+            [
+                
             ])
 
 
 
 
-    if __name__ == "__main__":
-        ft.run(main)
+    def ending(e=None, message=""):
+        text = message + "\n" + story.get_ending(player)
+        text += "\n Poäng: " + str(score(player))
+
+        show("end.jpg", "Äventyret är över för den här gången.", text,
+            [
+                ft.Button("Spela igen", on_click= restart)
+            ])
+
+    def restart(e):
